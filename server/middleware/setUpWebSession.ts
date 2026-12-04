@@ -1,14 +1,15 @@
-import session, { MemoryStore, Store } from 'express-session'
-import { RedisStore } from 'connect-redis'
+import session, { MemoryStore } from 'express-session'
+import type { Store } from 'express-session'
 import express, { Router } from 'express'
 import { randomUUID } from 'crypto'
 import { createRedisClient } from '../data/redisClient'
 import config from '../config'
 import logger from '../../logger'
 
-export default function setUpWebSession(): Router {
+export default async function setUpWebSession(): Promise<Router> {
   let store: Store
   if (config.redis.enabled) {
+    const { RedisStore } = await import('connect-redis')
     const client = createRedisClient()
     client.connect().catch((err: Error) => logger.error(`Error connecting to Redis`, err))
     store = new RedisStore({ client })

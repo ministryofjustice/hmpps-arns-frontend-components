@@ -4,6 +4,8 @@ import 'applicationinsights'
 import app from './server/index'
 import logger from './logger'
 
-app.listen(app.get('port'), () => {
-  logger.info(`Server listening on port ${app.get('port')}`)
+app.then(application => {
+  application.listen(application.get('port'), () => {
+    logger.info(`Server listening on port ${application.get('port')}`)
+  })
 })
