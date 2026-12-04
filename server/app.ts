@@ -16,7 +16,7 @@ import type { Services } from './services'
 import partialsPages from './routes/partialsPages'
 import setUpWebSession from './middleware/setUpWebSession'
 
-export default async function createApp(services: Services): Promise<express.Application> {
+export default function createApp(services: Services): express.Application {
   const app = express()
 
   app.set('json spaces', 2)
@@ -25,7 +25,7 @@ export default async function createApp(services: Services): Promise<express.App
 
   app.use(setUpHealthChecks(services.applicationInfo))
   app.use(setUpWebSecurity())
-  app.use(await setUpWebSession())
+  app.use(setUpWebSession())
   app.use(setUpWebRequestParsing())
   app.use(setUpStaticResources())
   nunjucksSetup(app)
