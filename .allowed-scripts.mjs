@@ -14,6 +14,6 @@ export default configureAllowedScripts({
     'node_modules/unrs-resolver@1.12.2': 'ALLOW',
     // Checks the protobufjs version range used by the parent package
     'node_modules/protobufjs@7.6.6': 'ALLOW',
-    'node_modules/tar@^7.5.4': 'ALLOW',
+    'node_modules/tar@^8.0.02': 'ALLOW',
   },
 })
